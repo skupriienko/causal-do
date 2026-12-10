@@ -1,0 +1,106 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "causal-do"
+version = "0.1.0"
+description = "Interventional Causal Twin and Counterfactual Incident Attribution Engine with Pure Safe Rust graph core."
+readme = "README.md"
+authors = [
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+maintainers = [
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+keywords = [
+    "causal-inference",
+    "do-calculus",
+    "counterfactuals",
+    "shapley-values",
+    "d-separation",
+    "incident-attribution",
+    "mcp",
+    "rust",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Rust",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Software Development :: Quality Assurance",
+    "Typing :: Typed",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "hypothesis>=6.100.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "hypothesis>=6.100.0",
+    "ruff>=0.4.0",
+    "mypy>=1.9.0",
+    "bandit>=1.7.0",
+    "build>=1.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/skupriienko/causal-do"
+Repository = "https://github.com/skupriienko/causal-do.git"
+Issues = "https://github.com/skupriienko/causal-do/issues"
+Documentation = "https://skupriienko.github.io/#ai-lab"
+
+[project.scripts]
+causal-do = "causal_do.cli:main"
+causal-do-mcp = "causal_do.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+causal_do = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+python_files = ["test_*.py"]
+addopts = "-W error"
+markers = ["fuzz_long: long-running atheris fuzzing"]
+
+[tool.mutmut]
+paths_to_mutate = [
+    "src/causal_do/surgery.py",
+    "src/causal_do/counterfactual.py",
+    "src/causal_do/backdoor.py",
+    "src/causal_do/attribution.py",
+]
+tests_dir = ["tests/"]
+also_copy = ["pyproject.toml", "README.md", "LICENSE", "NOTICE", "examples/", "src/causal_do/"]
+pytest_add_cli_args = ["-p", "no:randomly", "-p", "no:cacheprovider"]
+pytest_add_cli_args_test_selection = ["-m", "not fuzz_long"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true

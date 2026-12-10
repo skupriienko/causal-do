@@ -1,0 +1,15 @@
+[package]
+name = "causal_do_core"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Pure Safe Rust DAG surgery, topological sort, and Bayes-Ball d-separation worker for causal-do."
+
+[lib]
+name = "causal_do_core"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "causal-do-worker"
+path = "src/main.rs"
