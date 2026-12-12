@@ -10,3 +10,9 @@ dist/
 build/
 *.egg-info/
 .coverage
+
+*$py.class
+target/
+htmlcov/
+.venv/
+venv/

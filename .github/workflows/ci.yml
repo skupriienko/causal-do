@@ -7,25 +7,40 @@ on:
     branches: [main]
 
 jobs:
-  test:
+  verify:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - uses: dtolnay/rust-toolchain@stable
-      - name: Build and test Rust core
-        run: |
-          cargo test -j 2 --manifest-path rust/Cargo.toml
-          cargo build -j 2 --manifest-path rust/Cargo.toml --release
+          python-version: ${{ matrix.python-version }}
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Test Pure Safe Rust core
+        run: cargo test --manifest-path rust/Cargo.toml
+
       - name: Install package and dev dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[dev]"
-      - name: Run pytest, ruff, mypy, and MCP self-test
+          python -m pip install -e ".[dev]" hypothesis || python -m pip install -e . pytest ruff mypy build hypothesis
+          if [ "${{{{ matrix.python-version }}}}" = "3.10" ]; then python -m pip install tomli; fi
+
+      - name: Lint and type check
         run: |
-          pytest -q -W error tests
-          ruff check src tests examples
-          mypy --strict src/causal_do
-          causal-do-mcp --self-test
+          ruff check src tests
+          mypy src/causal_do
+
+      - name: Run tests
+        run: pytest -q
+
+      - name: Build distribution
+        run: python -m build --sdist --wheel

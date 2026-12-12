@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.1] - 2026-12-12
+
+### Changed
+- Standardized CI matrix, packaging floors, 5-tier smoke tests, and release hygiene.
+
 ## 0.1.0 (2026-12-10)
 
 - Initial standalone OSS release of `causal-do` (`PROTO-V49-01`).
