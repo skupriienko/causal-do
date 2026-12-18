@@ -33,7 +33,10 @@ def test_cli_lineage_and_doctor(capsys) -> None:
 
 
 def test_cli_four_subcommands(capsys) -> None:
-    assert cli_main(["--json", "surgery", "--scm", _SCM_JSON, "--do", '{"X": 3}', "--target", "Y"]) == 0
+    assert (
+        cli_main(["--json", "surgery", "--scm", _SCM_JSON, "--do", '{"X": 3}', "--target", "Y"])
+        == 0
+    )
     s_out = json.loads(capsys.readouterr().out)
     assert s_out["interventional_expectations"]["Y"] == 6.5
 
@@ -58,7 +61,10 @@ def test_cli_four_subcommands(capsys) -> None:
     cf_out = json.loads(capsys.readouterr().out)
     assert cf_out["counterfactual_outcome"] == 1.0
 
-    assert cli_main(["--json", "backdoor", "--scm", _SCM_JSON, "--treatment", "X", "--outcome", "Y"]) == 0
+    assert (
+        cli_main(["--json", "backdoor", "--scm", _SCM_JSON, "--treatment", "X", "--outcome", "Y"])
+        == 0
+    )
     bd_out = json.loads(capsys.readouterr().out)
     assert bd_out["minimal_adjustment_set"] == ["Z"]
 

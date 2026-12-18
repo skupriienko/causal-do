@@ -45,7 +45,9 @@ class CausalNode:
         if self.states:
             out["states"] = list(self.states)
         if self.cpt is not None:
-            out["cpt"] = {"|".join(str(k) for k in key): dict(dist) for key, dist in self.cpt.items()}
+            out["cpt"] = {
+                "|".join(str(k) for k in key): dict(dist) for key, dist in self.cpt.items()
+            }
         return out
 
 
@@ -245,9 +247,7 @@ def do_surgery(
     surviving_set = set(surviving)
     removed = sorted(e for e in all_edges if e not in surviving_set)
 
-    has_cpts = all(
-        (n in interventions) or (scm.nodes[n].cpt is not None) for n in order
-    )
+    has_cpts = all((n in interventions) or (scm.nodes[n].cpt is not None) for n in order)
     dist: dict[Any, float] | None = None
     if has_cpts and target is not None:
         expectations, dist = _discrete_interventional_distribution(

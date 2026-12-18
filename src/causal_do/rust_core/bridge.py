@@ -213,7 +213,9 @@ def dag_hash(nodes: list[str], edges: list[tuple[str, str]]) -> str:
     return dag_hash_py(nodes, edges)
 
 
-def topo_sort(nodes: list[str], edges: list[tuple[str, str]], *, use_rust: bool = True) -> list[str]:
+def topo_sort(
+    nodes: list[str], edges: list[tuple[str, str]], *, use_rust: bool = True
+) -> list[str]:
     """Topological sort using Rust worker when available, else Python fallback."""
     if use_rust:
         res = call_worker(

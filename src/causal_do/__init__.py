@@ -18,7 +18,7 @@ from .surgery import (
     do_surgery,
 )
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 BWI_LINEAGE: dict[str, object] = {
     "prototype": "PROTO-V49-01",

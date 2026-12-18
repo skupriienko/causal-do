@@ -87,15 +87,11 @@ def find_minimal_backdoor_set(
     all_nodes = sorted(set(nodes) | {u for u, _ in edges} | {v for _, v in edges})
     topo_sort(all_nodes, edges, use_rust=use_rust)
     desc = _descendants(all_nodes, edges, treatment)
-    candidates = [
-        n for n in all_nodes if n != treatment and n != outcome and n not in desc
-    ]
+    candidates = [n for n in all_nodes if n != treatment and n != outcome and n not in desc]
     for size in range(len(candidates) + 1):
         for subset in itertools.combinations(candidates, size):
             cand = list(subset)
-            if satisfies_backdoor(
-                all_nodes, edges, treatment, outcome, cand, use_rust=use_rust
-            ):
+            if satisfies_backdoor(all_nodes, edges, treatment, outcome, cand, use_rust=use_rust):
                 return cand
     return None
 

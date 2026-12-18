@@ -17,9 +17,7 @@ def main() -> None:
     scm = StructuralCausalModel(
         nodes={
             "load": CausalNode(name="load", intercept=1.0),
-            "cache_miss": CausalNode(
-                name="cache_miss", parents=("load",), weights={"load": 0.5}
-            ),
+            "cache_miss": CausalNode(name="cache_miss", parents=("load",), weights={"load": 0.5}),
             "latency_ms": CausalNode(
                 name="latency_ms",
                 parents=("load", "cache_miss"),
@@ -38,7 +36,10 @@ def main() -> None:
     cf = counterfactual_replay(scm, incident, {"cache_miss": 0.5}, "latency_ms")
     shapley = shapley_fault_attribution(scm, incident, baseline, "latency_ms")
 
-    print("Interventional latency (do(cache_miss=0)):", trace.interventional_expectations["latency_ms"])
+    print(
+        "Interventional latency (do(cache_miss=0)):",
+        trace.interventional_expectations["latency_ms"],
+    )
     print("ACE(cache_miss -> latency_ms):", ace["ace"])
     print("Minimal backdoor set:", adj)
     print("Counterfactual latency (had cache_miss=0.5):", cf.counterfactual_outcome)

@@ -58,8 +58,7 @@ def shapley_fault_attribution(
             return cache[subset]
         s_set = set(subset)
         interventions = {
-            p: float(observed[p]) if p in s_set else float(baseline[p])
-            for p in players
+            p: float(observed[p]) if p in s_set else float(baseline[p]) for p in players
         }
         trace = do_surgery(scm, interventions, target=target, use_rust=use_rust)
         out = float(trace.interventional_expectations[target])
@@ -124,7 +123,9 @@ def compute_pn_ps(
     ps_hits = 0
     pns_hits = 0
 
-    def _eval_with_do(u: dict[str, float], forced: dict[str, float] | None = None) -> dict[str, float]:
+    def _eval_with_do(
+        u: dict[str, float], forced: dict[str, float] | None = None
+    ) -> dict[str, float]:
         env: dict[str, float] = {}
         for n in order:
             if forced is not None and n in forced:

@@ -60,7 +60,11 @@ def test_counterfactual_consistency_axiom(x_obs: float, y_obs: float) -> None:
         }
     )
     cf = counterfactual_replay(
-        scm, observed={"X": x_obs, "Y": y_obs}, intervention={"X": x_obs}, target="Y", use_rust=False
+        scm,
+        observed={"X": x_obs, "Y": y_obs},
+        intervention={"X": x_obs},
+        target="Y",
+        use_rust=False,
     )
     assert math.isclose(cf.delta, 0.0, abs_tol=1e-9)
 

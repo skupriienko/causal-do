@@ -74,3 +74,8 @@ causal-do-mcp --self-test
 ## License
 
 Apache-2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+## When NOT to Use
+
+- Do **not** use `causal-do` for high-dimensional continuous deep-learning causal discovery on raw pixel/text embeddings without a known structural DAG.
+- Do **not** use `causal-do` as a replacement for randomized controlled trials when unobserved confounding violates backdoor/frontdoor identifiability.
