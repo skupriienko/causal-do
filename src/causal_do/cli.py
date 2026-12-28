@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from . import BWI_LINEAGE, __version__
+from . import CAPABILITY_LINEAGE, __version__
 from .attribution import shapley_fault_attribution
 from .backdoor import find_minimal_backdoor_set
 from .counterfactual import counterfactual_replay
@@ -61,7 +61,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--json", action="store_true", help="Emit JSON output")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    sub.add_parser("lineage", help="Show BWI lineage metadata (BWI-312..315 -> PROTO-V49-01)")
+    sub.add_parser(
+        "lineage", help="Show capability lineage metadata (CAP-312..315 -> PROTO-V49-01)"
+    )
     sub.add_parser("doctor", help="Check Rust worker and runtime environment health")
 
     p_surg = sub.add_parser("surgery", help="Run do(X=x) graph surgery on an SCM JSON spec")
@@ -96,7 +98,7 @@ def main(argv: list[str] | None = None) -> int:
     as_json = bool(args.json)
 
     if args.command == "lineage":
-        _emit(dict(BWI_LINEAGE), as_json)
+        _emit(dict(CAPABILITY_LINEAGE), as_json)
         return 0
     if args.command == "doctor":
         _emit(_cmd_doctor(), as_json)

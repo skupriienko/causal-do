@@ -10,10 +10,10 @@
    - Communicates via line-delimited JSON-over-stdio (`shell=False`) with an exact 1:1 Python fallback when the release binary is absent.
 
 2. **Deterministic Python Causal Engine (`src/causal_do/`)**:
-   - `surgery.py` (`BWI-312`): Graph surgery, linear/additive and discrete CPT interventional distributions, and Average Causal Effect (ACE).
-   - `counterfactual.py` (`BWI-313`): Pearl 3-step Abduction-Action-Prediction for counterfactual incident replay.
-   - `backdoor.py` (`BWI-314`): Backdoor criterion validation, minimal adjustment set solver, and Simpson's Paradox detector.
-   - `attribution.py` (`BWI-315`): Exact interventional Shapley fault attribution and Probability of Necessity (PN) / Sufficiency (PS).
+   - `surgery.py` (`CAP-312`): Graph surgery, linear/additive and discrete CPT interventional distributions, and Average Causal Effect (ACE).
+   - `counterfactual.py` (`CAP-313`): Pearl 3-step Abduction-Action-Prediction for counterfactual incident replay.
+   - `backdoor.py` (`CAP-314`): Backdoor criterion validation, minimal adjustment set solver, and Simpson's Paradox detector.
+   - `attribution.py` (`CAP-315`): Exact interventional Shapley fault attribution and Probability of Necessity (PN) / Sufficiency (PS).
 
 ## Data Flow
 

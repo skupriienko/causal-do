@@ -8,7 +8,7 @@
 ## 0.1.0 (2026-12-10)
 
 - Initial standalone OSS release of `causal-do` (`PROTO-V49-01`).
-- Interventional Causal Twin & Counterfactual Incident Attribution Engine (`BWI-312`..`BWI-315`).
+- Interventional Causal Twin & Counterfactual Incident Attribution Engine (`CAP-312`..`CAP-315`).
 - `surgery.py`: SCM DAG graph surgery (`do(X=x)`), interventional distributions, and Average Causal Effect (ACE).
 - `counterfactual.py`: Pearl 3-step Abduction-Action-Prediction counterfactual incident replay.
 - `backdoor.py`: Exact Bayes-Ball d-separation, minimal backdoor adjustment set solver, and Simpson's Paradox shield.

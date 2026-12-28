@@ -12,14 +12,14 @@
 - **`Shapley-Fault` (`attribution.py`)**: Exact interventional Shapley fault attribution with Probability of Necessity (`PN`) and Probability of Sufficiency (`PS`).
 - **Pure Safe Rust Core**: `causal-do-worker` (`#![forbid(unsafe_code)]`) communicates over JSON-over-stdio (`shell=False`) with an exact 1:1 pure-Python fallback.
 
-## BWI Lineage (`PROTO-V49-01`)
+## Capability Lineage (`PROTO-V49-01`)
 
-| BWI ID | Idea Name | Tier | Module | Capability |
+| Capability ID | Idea Name | Tier | Module | Capability |
 | :--- | :--- | :--- | :--- | :--- |
-| `BWI-312` | `do-Trace` | GREEN Top-5 ROI #1 | `causal_do.surgery` | SCM DAG graph surgery (`do(X=x)`), interventional distribution, and ACE |
-| `BWI-313` | `Counterfact-Replay` | BLUE | `causal_do.counterfactual` | 3-step Pearl Abduction-Action-Prediction counterfactual incident replay |
-| `BWI-314` | `Simpson-Shield` | BLUE | `causal_do.backdoor` | Bayes-Ball d-separation, minimal backdoor adjustment solver, Simpson's Paradox shield |
-| `BWI-315` | `Shapley-Fault` | BLUE | `causal_do.attribution` | Interventional Shapley fault attribution, PN, and PS |
+| `CAP-312` | `do-Trace` | GREEN Top-5 ROI #1 | `causal_do.surgery` | SCM DAG graph surgery (`do(X=x)`), interventional distribution, and ACE |
+| `CAP-313` | `Counterfact-Replay` | BLUE | `causal_do.counterfactual` | 3-step Pearl Abduction-Action-Prediction counterfactual incident replay |
+| `CAP-314` | `Simpson-Shield` | BLUE | `causal_do.backdoor` | Bayes-Ball d-separation, minimal backdoor adjustment solver, Simpson's Paradox shield |
+| `CAP-315` | `Shapley-Fault` | BLUE | `causal_do.attribution` | Interventional Shapley fault attribution, PN, and PS |
 
 ## Installation
 

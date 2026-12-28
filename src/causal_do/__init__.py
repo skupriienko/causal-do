@@ -20,30 +20,30 @@ from .surgery import (
 
 __version__ = "0.1.2"
 
-BWI_LINEAGE: dict[str, object] = {
+CAPABILITY_LINEAGE: dict[str, object] = {
     "prototype": "PROTO-V49-01",
     "package": "causal-do",
     "version": __version__,
     "ideas": {
-        "BWI-312": {
+        "CAP-312": {
             "name": "do-Trace",
             "tier": "GREEN Top-5 ROI #1",
             "module": "causal_do.surgery",
             "capability": "SCM DAG graph surgery removing incoming edges of do(X=x), interventional distribution, and ACE.",
         },
-        "BWI-313": {
+        "CAP-313": {
             "name": "Counterfact-Replay",
             "tier": "BLUE",
             "module": "causal_do.counterfactual",
             "capability": "Pearl 3-step Abduction-Action-Prediction recovering exogenous noise U from incident trace.",
         },
-        "BWI-314": {
+        "CAP-314": {
             "name": "Simpson-Shield",
             "tier": "BLUE",
             "module": "causal_do.backdoor",
             "capability": "Bayes-Ball d-separation and minimal backdoor confounder adjustment set solver.",
         },
-        "BWI-315": {
+        "CAP-315": {
             "name": "Shapley-Fault",
             "tier": "BLUE",
             "module": "causal_do.attribution",
@@ -53,7 +53,7 @@ BWI_LINEAGE: dict[str, object] = {
 }
 
 __all__ = [
-    "BWI_LINEAGE",
+    "CAPABILITY_LINEAGE",
     "CausalNode",
     "CounterfactualResult",
     "StructuralCausalModel",

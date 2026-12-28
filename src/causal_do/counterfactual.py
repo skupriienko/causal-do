@@ -1,4 +1,4 @@
-"""BWI-313 (Counterfact-Replay): Pearl 3-step Abduction-Action-Prediction engine."""
+"""CAP-313 (Counterfact-Replay): Pearl 3-step Abduction-Action-Prediction engine."""
 
 from __future__ import annotations
 

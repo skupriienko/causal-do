@@ -6,7 +6,7 @@ import json
 import sys
 from typing import Any
 
-from . import BWI_LINEAGE, __version__
+from . import CAPABILITY_LINEAGE, __version__
 from .attribution import shapley_fault_attribution
 from .backdoor import backdoor_adjust, find_minimal_backdoor_set, is_d_separated
 from .counterfactual import counterfactual_replay
@@ -33,7 +33,7 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
     },
     {
         "name": "causal_lineage",
-        "description": "Return BWI-312..315 -> PROTO-V49-01 lineage metadata.",
+        "description": "Return CAP-312..315 -> PROTO-V49-01 lineage metadata.",
     },
 )
 
@@ -48,7 +48,7 @@ def _bound_output(payload: Any) -> str:
 def call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
     """Dispatch one MCP tool call deterministically."""
     if name == "causal_lineage":
-        return dict(BWI_LINEAGE)
+        return dict(CAPABILITY_LINEAGE)
 
     if name == "causal_surgery":
         scm = StructuralCausalModel.from_dict(dict(arguments["scm"]))

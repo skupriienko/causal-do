@@ -4,14 +4,14 @@
 
 `causal-do` is a zero-dependency Python + Pure Safe Rust engine for interventional causal inference, counterfactual incident replay, backdoor confounder adjustment, and Shapley fault attribution.
 
-## 2. BWI Lineage (`PROTO-V49-01`)
+## 2. Capability Lineage (`PROTO-V49-01`)
 
-| BWI ID | Module | Capability |
+| Capability ID | Module | Capability |
 | :--- | :--- | :--- |
-| `BWI-312` | `causal_do.surgery` | `do-Trace`: SCM DAG graph surgery, interventional distributions, Average Causal Effect (ACE) |
-| `BWI-313` | `causal_do.counterfactual` | `Counterfact-Replay`: Pearl 3-step Abduction-Action-Prediction counterfactual incident replay |
-| `BWI-314` | `causal_do.backdoor` | `Simpson-Shield`: Bayes-Ball d-separation, minimal backdoor adjustment set solver, Simpson's Paradox detection |
-| `BWI-315` | `causal_do.attribution` | `Shapley-Fault`: Interventional Shapley fault attribution, Probability of Necessity (PN) & Sufficiency (PS) |
+| `CAP-312` | `causal_do.surgery` | `do-Trace`: SCM DAG graph surgery, interventional distributions, Average Causal Effect (ACE) |
+| `CAP-313` | `causal_do.counterfactual` | `Counterfact-Replay`: Pearl 3-step Abduction-Action-Prediction counterfactual incident replay |
+| `CAP-314` | `causal_do.backdoor` | `Simpson-Shield`: Bayes-Ball d-separation, minimal backdoor adjustment set solver, Simpson's Paradox detection |
+| `CAP-315` | `causal_do.attribution` | `Shapley-Fault`: Interventional Shapley fault attribution, Probability of Necessity (PN) & Sufficiency (PS) |
 
 ## 3. Architectural Invariants
 

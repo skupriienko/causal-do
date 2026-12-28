@@ -1,4 +1,4 @@
-"""BWI-314 (Simpson-Shield): d-separation, minimal backdoor adjustment, and Simpson's Paradox shield."""
+"""CAP-314 (Simpson-Shield): d-separation, minimal backdoor adjustment, and Simpson's Paradox shield."""
 
 from __future__ import annotations
 

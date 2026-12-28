@@ -1,4 +1,4 @@
-"""BWI-312 (do-Trace): SCM DAG graph surgery, interventional distributions, and ACE."""
+"""CAP-312 (do-Trace): SCM DAG graph surgery, interventional distributions, and ACE."""
 
 from __future__ import annotations
 

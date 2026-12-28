@@ -1,4 +1,4 @@
-"""BWI-315 (Shapley-Fault): Interventional Shapley fault attribution and PN/PS."""
+"""CAP-315 (Shapley-Fault): Interventional Shapley fault attribution and PN/PS."""
 
 from __future__ import annotations
 

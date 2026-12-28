@@ -7,7 +7,7 @@ import math
 import pytest
 
 from causal_do import (
-    BWI_LINEAGE,
+    CAPABILITY_LINEAGE,
     CausalNode,
     StructuralCausalModel,
     average_causal_effect,
@@ -41,11 +41,11 @@ def _confounded_scm() -> StructuralCausalModel:
     )
 
 
-def test_bwi_lineage_metadata() -> None:
-    assert BWI_LINEAGE["prototype"] == "PROTO-V49-01"
-    ideas = BWI_LINEAGE["ideas"]
+def test_capability_lineage_metadata() -> None:
+    assert CAPABILITY_LINEAGE["prototype"] == "PROTO-V49-01"
+    ideas = CAPABILITY_LINEAGE["ideas"]
     assert isinstance(ideas, dict)
-    assert set(ideas.keys()) == {"BWI-312", "BWI-313", "BWI-314", "BWI-315"}
+    assert set(ideas.keys()) == {"CAP-312", "CAP-313", "CAP-314", "CAP-315"}
 
 
 def test_rust_python_parity_surgery_and_dsep() -> None:
