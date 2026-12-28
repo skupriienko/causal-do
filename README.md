@@ -94,12 +94,12 @@ causal-do-mcp --self-test
 
 ## Competitive Comparison Matrix
 
-| Dimension | Heavy ML Causal Suites | General Agent Frameworks | `causal-do` |
-| :--- | :--- | :--- | :--- |
-| Exact Pearl `do()` + Counterfactuals | Partial / statistical | No | Yes (`do-Trace`, `Counterfact-Replay`) |
-| Safe Rust Zero-Crate Worker | No | No | Yes (`#![forbid(unsafe_code)]`) |
-| Stdio MCP Server | No | Via adapters | Built-in (`causal-do-mcp`) |
-| Runtime Dependencies | NumPy/SciPy/PyTorch | Large SDK trees | Zero |
+| Dimension | `py-why/dowhy` | `py-why/EconML` | `uber/causalml` | `pgmpy/pgmpy` | `causal-do` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Exact Pearl `do()` + Counterfactuals | Backdoor/frontdoor | CATE/DML focus | Uplift focus | Bayesian nets | Yes (`do-Trace`, `Counterfact-Replay`) |
+| Safe Rust Zero-Crate Worker | No | No | No | No | Yes (`#![forbid(unsafe_code)]`) |
+| Stdio MCP Server | No | No | No | No | Built-in (`causal-do-mcp`) |
+| Runtime Dependencies | NumPy/SciPy/NetworkX | SciPy/scikit-learn | Heavy ML stack | NumPy/SciPy/PyTorch | Zero |
 
 See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md).
 

@@ -1,90 +1,117 @@
-# `causal-do` Architecture
+# Architecture — `causal-do` (`PROTO-V49-01`)
 
-## Dual-Plane Design
+`causal-do` is an interventional causal twin and counterfactual incident attribution engine built with **zero external Python runtime dependencies** and a **Pure Safe Rust (`#![forbid(unsafe_code)]`, zero external crates)** JSON-over-stdio worker (`causal-do-worker`), backed by an exact 1:1 pure-Python fallback. It exposes a Python SDK, CLI (`causal-do`), and stdio MCP server (`causal-do-mcp`).
 
-`causal-do` pairs a zero-dependency Python 3.10+ API/CLI/MCP layer with a Pure Safe Rust (`#![forbid(unsafe_code)]`, 0 external crates) worker (`causal-do-worker`) connected via JSON-over-stdio (`shell=False`).
-
-## Core Modules
-
-- `causal_do.surgery` (`CAP-312`, `do-Trace`): DAG graph surgery removing incoming edges to intervened nodes; computes interventional distributions and ACE.
-- `causal_do.counterfactual` (`CAP-313`, `Counterfact-Replay`): 3-step Pearl Abduction-Action-Prediction recovering exogenous noise `U`.
-- `causal_do.backdoor` (`CAP-314`, `Simpson-Shield`): Exact Bayes-Ball d-separation, minimal backdoor adjustment set solver, Simpson's Paradox detector.
-- `causal_do.attribution` (`CAP-315`, `Shapley-Fault`): Exact interventional Shapley fault attribution with `PN` and `PS`.
-
-## Parity & Failure Modes (FMEA)
-
-| Failure Mode | Mitigation |
-| :--- | :--- |
-| Rust worker unavailable | Automatic 1:1 pure-Python fallback |
-| Shell injection risk | Strict `shell=False` JSON-over-stdio protocol |
-| Unobserved confounding | Documented identifiability boundary in `When NOT to Use` |
-
-## System Topology & Dual-Plane Pipeline
+## Dual-Plane Causal Execution Pipeline
 
 ```text
-+-----------------------+     +----------------------------+     +-----------------------+
-|  Input Payload / CLI  | --> |  Validation & Parsing      | --> |  Structured Receipt   |
-|  Files / stdin / MCP  |     |  Deterministic Gate Rules  |     |  JSON / SARIF / Exit  |
-+-----------------------+     +----------------------------+     +-----------------------+
-                                           |
-  -> Rust Worker (`rust/`, `#![forbid(unsafe_code)]`) / 1:1 Python Fallback
-                                           v
-                              +----------------------------+
-                              |  Evidence & Audit Output   |
-                              |  Zero Implicit Side-Effect |
-                              +----------------------------+
+  StructuralCausalModel (DAG) + Observed Incident Trace + Intervention {X: x}
+                                   |
+                                   v
+  +-------------------------------------------------------------------------+
+  |  Python Facade & MCP Dispatch (src/causal_do/)                          |
+  |  surgery.py (do-Trace)           |  counterfactual.py (Counterfact)     |
+  |  backdoor.py (Simpson-Shield)    |  attribution.py (Shapley-Fault)      |
+  +----------------------------------+--------------------------------------+
+                                     |
+                   +-----------------+-----------------+
+                   |                                   |
+                   v                                   v
+  +--------------------------------+  +-------------------------------------+
+  |  causal-do-worker              |  |  Pure-Python Stdlib Fallback        |
+  |  (Pure Safe Rust, JSON-stdio)  |  |  (1:1 exact deterministic parity)   |
+  |  shell=False, 0 unsafe, 0 deps |  |  no NumPy / SciPy / PyTorch         |
+  +--------------------------------+  +-------------------------------------+
+                   |                                   |
+                   +-----------------+-----------------+
+                                     |
+                                     v
+  +-------------------------------------------------------------------------+
+  |  Deterministic Result: Interventional Trace / CF Outcome / PN & PS /    |
+  |  Minimal Backdoor Adjustment Set / Simpson's Paradox Diagnostic         |
+  +-------------------------------------------------------------------------+
 ```
 
-## Module Layout
+## Module & Capability Lineage (`src/causal_do/`)
 
-- `docs/` — Repository module directory.
-- `examples/` — Repository module directory.
-- `rust/` — Repository module directory.
-- `scripts/` — Repository module directory.
-- `src/` — Repository module directory.
-- `tests/` — Repository module directory.
+| Capability ID | Idea Name | Tier | Module | Primary Symbols & Responsibility |
+| :--- | :--- | :--- | :--- | :--- |
+| `CAP-312` | `do-Trace` | GREEN Top-5 ROI #1 | `causal_do.surgery` | `do_surgery()`, Pearl `do(X=x)` DAG graph surgery removing incoming edges to intervened nodes, exact interventional expectations (linear/additive or discrete CPT), and Average Causal Effect (ACE) |
+| `CAP-313` | `Counterfact-Replay` | BLUE | `causal_do.counterfactual` | `counterfactual_replay()`, 3-step Pearl Abduction-Action-Prediction recovering exogenous noise `U` from an observed incident trace and replaying counterfactual outcomes |
+| `CAP-314` | `Simpson-Shield` | BLUE | `causal_do.backdoor` | Exact Bayes-Ball d-separation, minimal backdoor confounder adjustment set solver, and Simpson's Paradox detector |
+| `CAP-315` | `Shapley-Fault` | BLUE | `causal_do.attribution` | Exact interventional Shapley fault attribution with Probability of Necessity (`PN`) and Probability of Sufficiency (`PS`) |
+| `PROTO-V49-01` | `causal-do` | Track-1 OSS | `causal_do` | `CausalNode`, `StructuralCausalModel`, CLI (`causal-do`), Pure Safe Rust worker (`rust/Cargo.toml`), and stdio MCP server (`causal-do-mcp`) |
 
-## Execution Flow & Invariants
+## Core Algorithms
 
-1. **Deterministic Input Normalization:** Every input payload is normalized prior to evaluation so repeated runs produce identical digests and exit codes.
-2. **Local-First Execution Boundary:** Core checks run offline in CI/CD without mandatory external cloud API calls or hidden network egress.
-3. **Explicit Exit-Code Contract:** Exit `0` indicates conformance; non-zero exits signal actionable rule violations or malformed input.
-4. **Read-Only Audit Default:** Inspection and validation commands never mutate source artifacts in place unless an explicit write flag is passed.
-5. **Bounded Output Budget:** Machine-facing CLI/MCP payloads respect deterministic character ceilings suitable for agent hook consumption.
-6. **Zero Implicit Secrets:** Reports redact or omit sensitive credential material from diagnostic output.
-7. **Schema & Spec Alignment:** Behavioral rules mirror `docs/spec.md` (where present) and `README.md` CLI/API contracts.
-8. **Fallback Parity:** Optional accelerated backends maintain exact behavioral parity with the pure-Python path.
+### 1. Pearl Graph Surgery (`surgery.py`)
+Given a `StructuralCausalModel` and intervention map `{X: x}`, `do_surgery()` severs all incoming parent edges into every intervened node `X`, fixes `X = x`, propagates expectations in topological order, and computes the resulting interventional distribution and ACE for the target node.
 
-## AIAG-VDA FMEA Failure Mode Matrix
+### 2. Three-Step Counterfactual Replay (`counterfactual.py`)
+1. **Abduction:** Given an observed incident trace (`observed`), solve for exogenous noise terms `U` under the structural equations of each `CausalNode`.
+2. **Action:** Replace the structural equations of intervened nodes with the counterfactual assignment (`intervention`).
+3. **Prediction:** Forward-evaluate the mutilated DAG using the recovered `U` values to obtain `cf.counterfactual_outcome`.
 
-| Failure Mode | Potential Effect | Severity | Occurrence | Detection | Mitigation |
-| :--- | :--- | :---: | :---: | :---: | :--- |
-| Malformed input payload | Crash or ambiguous exit code | High | Medium | High | Strict schema/type validation before rule evaluation |
-| Rule drift between docs and code | False pass or false fail in CI | High | Low | Medium | Automated test suite + `docs/spec.md` alignment |
-| Silent truncation of diagnostic output | Hidden critical violation | High | Low | High | Deterministic bounded summaries with explicit counts |
-| Non-deterministic ordering of findings | Flaky diffs in PR checks | Medium | Low | High | Stable sorted output keys and deterministic hashing |
-| Missing optional accelerator binary | Broken local/CI invocation | Medium | Medium | High | Automatic pure-Python fallback path |
-| Misuse outside domain scope | Over-trusting static checks | Medium | Medium | Medium | Explicit `When NOT to Use` section in `README.md` |
-| Unbounded input size / DoS | Excessive CPU or RAM usage | High | Low | Medium | Streaming or bounded size guards on input files |
-| Stale rule catalog / standard edition | Regulatory or policy mismatch | High | Medium | Medium | Versioned catalog metadata & `CHANGELOG.md` tracking |
+### 3. Bayes-Ball d-Separation & Backdoor Adjustment (`backdoor.py`)
+Uses exact Bayes-Ball reachability to test conditional independence (`d-separation`) across active paths, identifies minimal backdoor confounder adjustment sets, and flags reversal risks indicative of Simpson's Paradox.
 
-## Performance & Operational Notes
+### 4. Interventional Shapley Attribution (`attribution.py`)
+Computes exact interventional Shapley contributions across candidate root-cause nodes alongside Pearl's Probability of Necessity (`PN`) and Probability of Sufficiency (`PS`).
 
-- **Cold Start:** Designed for fast single-invocation CLI execution inside pre-commit hooks and CI runners.
-- **Memory Profile:** Bounded memory footprint proportional to the active input artifact size.
-- **Concurrency:** Stateless per-invocation checks can run safely in parallel across disjoint files or repositories.
-- **Observability:** Structured JSON / SARIF outputs integrate cleanly with GitHub Code Scanning and automated release gates.
+## Failure Modes & Effects Analysis (AIAG-VDA FMEA)
 
-## Verification Gates
+| ID | Failure Mode | Effect | S | O | D | AP | Mitigation |
+| :--- | :--- | :--- | :-: | :-: | :-: | :-: | :--- |
+| CD-01 | Cycle in caller-supplied SCM graph | Non-terminating propagation | 9 | 3 | 2 | High | Validate DAG acyclicity prior to graph surgery |
+| CD-02 | Unobserved confounding violates backdoor criterion | Biased causal effect estimate | 9 | 4 | 3 | High | Expose explicit identifiability checks; warn in docs |
+| CD-03 | Intervened or target node missing from SCM | `KeyError` or invalid replay | 7 | 4 | 2 | Med | Validate node membership at API/CLI boundary |
+| CD-04 | Rust worker binary missing at runtime | Native path unavailable | 5 | 4 | 2 | Low | Transparent 1:1 fallback to pure-Python stdlib engine |
+| CD-05 | Command injection risk invoking worker | Arbitrary code execution | 10 | 1 | 1 | Low | Strict `shell=False` JSON-over-stdio subprocess contract |
+| CD-06 | Exponential blowup in exact Shapley coalitions | High latency on wide graphs | 6 | 3 | 2 | Low | Document suitability for compact incident SCM DAGs |
 
-Run the repository's native test and static-check toolchain before releasing:
+## Security & Process Isolation
+
+- **Zero External Rust Crates:** `rust/Cargo.toml` enforces `#![forbid(unsafe_code)]` with zero third-party crate dependencies.
+- **No Shell Execution:** Python invokes `causal-do-worker` strictly via JSON-over-stdio with `shell=False`.
+- **Zero Python Runtime Dependencies:** Runs on Python `3.10+` stdlib only without `numpy`, `scipy`, `torch`, or `networkx`.
+
+## Operational Verification
 
 ```bash
-# Example verification sequence (adapt to repo extras)
-pytest -q
-ruff check .
+# Editable install + optional Pure Safe Rust worker build
+pip install -e .
+cargo build --release -j 2 --manifest-path rust/Cargo.toml
+
+# CLI health and capability lineage
+causal-do --json doctor
+causal-do --json lineage
+
+# Stdio MCP self-test
+causal-do-mcp --self-test
 ```
 
-- Confirm `README.md`, `docs/ARCHITECTURE.md`, and `docs/COMPETITIVE_RESEARCH.md` agree on CLI flags and scope.
-- Confirm no secrets, private tokens, or unredacted customer payloads exist in fixtures or examples.
-- Track `causal-do` (oss track) license compliance per `LICENSE` and any commercial companion terms.
+## Example Structural Flow
+
+```python
+from causal_do import CausalNode, StructuralCausalModel, do_surgery, counterfactual_replay
+
+scm = StructuralCausalModel(
+    nodes={
+        "load": CausalNode(name="load", intercept=1.0),
+        "cache_miss": CausalNode(name="cache_miss", parents=("load",), weights={"load": 0.5}),
+        "latency_ms": CausalNode(
+            name="latency_ms",
+            parents=("load", "cache_miss"),
+            weights={"load": 10.0, "cache_miss": 80.0},
+            intercept=20.0,
+        ),
+    }
+)
+assert do_surgery(scm, {"cache_miss": 0.0}, target="latency_ms").interventional_expectations["latency_ms"] == 30.0
+```
+
+## Related Documentation
+
+- [README](../README.md)
+- [Competitive Research](COMPETITIVE_RESEARCH.md)
+- [Rust Core](../rust/Cargo.toml)
